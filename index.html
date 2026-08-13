@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jr Refrigeration</title>
+
+<!-- WEBSITE LOGO / FAVICON -->
+<link rel="icon" type="image/png" href="logo1.2.png">
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+  <link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+<body>
+  <!-- NAVIGATION -->
+  <nav>
+    <h2>Jr Refrigeration</h2>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+<header id="home" class="hero">
+
+  <!-- LEFT SIDE -->
+  <div class="hero-left">
+
+    <span class="hero-tag">
+      Jr Refrigeration and Airconditioning Services
+    </span>
+
+    <h1>
+      Find The Perfect
+      Cooling Solution
+    </h1>
+
+    <p>
+      Professional Jr Refrigerator and Airconditioning
+      services in Cagayan de Oro City. We provide reliable installation, maintenance,
+      cleaning, and appliance solutions for homes
+      and businesses.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="#products" class="hero-btn primary-btn">
+  Explore Us</a>
+
+      <a
+        href="https://www.facebook.com/jennrementizo"
+        target="_blank"
+        class="hero-btn secondary-btn"
+      >
+        Facebook Page
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="hero-right">
+
+    <div class="hero-image-box">
+
+      <img
+        src="fam`.jpg"
+        alt="Airconditioning Service"
+        class="main-hero-image"
+      >
+
+      <img
+        src="owner (1).png"
+        alt="Refrigerator Repair"
+        class="small-hero-image"
+      >
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+
+  <!-- SECTION TITLE -->
+  <div class="section-title">
+
+    <h2>About Us</h2>
+
+    <p>
+      Trusted Cooling & Refrigeration Specialists
+      in Cagayan de Oro City
+    </p>
+
+  </div>
+
+  <!-- ABOUT CONTENT -->
+  <div class="about">
+
+    <!-- IMAGE SECTION -->
+    <div class="about-image">
+
+      <div class="team-carousel">
+
+        <!-- LEFT BUTTON -->
+        <button
+          class="carousel-btn left-btn"
+          onclick="prevSlide()"
+        >
+          &#10094;
+        </button>
+
+        <!-- IMAGE CARD -->
+        <div class="team-card active">
+
+          <!-- IMAGE -->
+          <img
+            id="carouselImage"
+            src="em1.jpg"
+            alt="JR Refrigeration Team"
+          >
+
+          <!-- EMPLOYEE NAME -->
+          <div
+            class="employee-name"
+            id="employeeName"
+          >
+            Employee Name
+          </div>
+
+        </div>
+
+        <!-- RIGHT BUTTON -->
+        <button
+          class="carousel-btn right-btn"
+          onclick="nextSlide()"
+        >
+          &#10095;
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- TEXT -->
+    <div class="about-text">
+
+      <h3>
+        Jr Refrigeration and Airconditioning Services
+      </h3>
+
+      <p>
+        Jr Refrigeration and Airconditioning Services
+        is committed to providing reliable, affordable,
+        and professional cooling solutions for homes,
+        offices, and businesses in Cagayan de Oro City.
+      </p>
+
+      <p>
+        We specialize in refrigerator repair,
+        airconditioning installation, preventive maintenance,
+        troubleshooting, cleaning, and cooling system services.
+        Our experienced technicians ensure fast response,
+        quality workmanship, and customer satisfaction.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- MISSION & VISION -->
+  <div class="mission-vision">
+
+    <!-- MISSION -->
+    <div class="mv-card">
+
+      <h4>Our Mission</h4>
+
+      <p>
+        To provide dependable, affordable,
+        and high-quality refrigeration and
+        airconditioning services while ensuring
+        customer satisfaction, professional workmanship,
+        and fast technical support.
+      </p>
+
+    </div>
+
+    <!-- VISION -->
+    <div class="mv-card">
+
+      <h4>Our Vision</h4>
+
+      <p>
+        To become one of the most trusted
+        refrigeration and airconditioning service
+        providers in Northern Mindanao by delivering
+        reliable, innovative, and customer-focused solutions.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+  // TEAM MEMBERS
+  const teamMembers = [
+
+    {
+      image:"owner (1).png",
+      name:"Jennfer Rementizo",
+      position:"OWNER"
+    },
+
+    {
+      image:"em1.jpg",
+      name:"Akhira Rementizo",
+      position:"TECHNICIAN"
+    },
+
+    {
+      image:"em2.jpg",
+      name:"Wayne Rementizo",
+      position:"TECHNICIAN"
+    },
+
+    {
+      image:"em3.jpg",
+      name:"Edmundo Tamse Alegue",
+      position:"TECHNICIAN"
+    },
+
+    {
+      image:"em4.jpg",
+      name:"Clark Rementizo ",
+      position:"TECHNICIAN"
+    }, 
+
+  ];
+
+  // CURRENT INDEX
+  let currentImage = 0;
+
+  // ELEMENTS
+  const carouselImage =
+    document.getElementById("carouselImage");
+
+  const employeeName =
+    document.getElementById("employeeName");
+
+  // UPDATE SLIDER
+  function updateSlider(){
+
+    carouselImage.src =
+      teamMembers[currentImage].image;
+
+    employeeName.innerHTML = `
+  ${teamMembers[currentImage].name}
+  <br>
+  <span class="employee-position">
+    ${teamMembers[currentImage].position}
+  </span>
+`;
+
+  }
+
+  // NEXT
+  function nextSlide(){
+
+    currentImage++;
+
+    if(currentImage >= teamMembers.length){
+
+      currentImage = 0;
+
+    }
+
+    updateSlider();
+
+  }
+
+  // PREVIOUS
+  function prevSlide(){
+
+    currentImage--;
+
+    if(currentImage < 0){
+
+      currentImage =
+        teamMembers.length - 1;
+
+    }
+
+    updateSlider();
+
+  }
+
+  // AUTO SLIDE
+  setInterval(function(){
+
+    nextSlide();
+
+  }, 4000);
+
+  // INITIAL LOAD
+  updateSlider();
+
+</script>
+
+
+  <!-- SERVICES -->
+<section id="services">
+
+  <div class="section-title">
+    <h2>Our Services</h2>
+    <p>
+      Reliable Refrigeration & Airconditioning Solutions
+      for Homes and Businesses
+    </p>
+  </div>
+
+  <div class="services">
+
+    <!-- SERVICE 1 -->
+    <div class="service-card">
+
+      <img src="Refrigerator Repair.png" alt="Refrigerator Repair">
+
+      <div class="service-content">
+        <h3>Refrigerator Repair</h3>
+
+        <p>
+          Fast and efficient repair services for all refrigerator brands.
+          We fix cooling problems, leaks, and compressor issues.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- SERVICE 2 -->
+    <div class="service-card">
+
+      <img src="Airconditioning Services.png" alt="Airconditioning Services">
+
+      <div class="service-content">
+        <h3>Airconditioning Services</h3>
+
+        <p>
+          Professional cleaning, installation, maintenance,
+          and repair for residential and commercial airconditioners.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- SERVICE 3 -->
+    <div class="service-card">
+
+      <img src="cleaning (2).png" alt="Aircon Cleaning">
+
+      <div class="service-content">
+        <h3>Aircon Cleaning</h3>
+
+        <p>
+          Deep cleaning services that improve cooling performance,
+          remove dirt buildup, and extend unit lifespan.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- SERVICE 4 -->
+    <div class="service-card">
+
+      <img src="Installation Services.png" alt="Installation Services">
+
+      <div class="service-content">
+        <h3>Installation / Assembly Services </h3>
+
+<p>
+  Safe and professional installation and assembly
+  services for refrigerators, freezers, and
+  airconditioning systems. We ensure proper setup,
+  secure connections, and reliable performance
+  for homes and businesses.
+</p>
+      </div>
+
+    </div>
+
+    <!-- SERVICE 5 -->
+    <div class="service-card">
+
+      <img src="Preventive Maintenance.png" alt="Preventive Maintenance">
+
+      <div class="service-content">
+        <h3>Preventive Maintenance</h3>
+
+        <p>
+          Regular maintenance services to avoid costly repairs
+          and keep your appliances running efficiently.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- SERVICE 6 -->
+    <div class="service-card">
+
+      <img src="l2i4.jpg" alt="Customer Support">
+
+      <div class="service-content">
+        <h3>24/7 Customer Support</h3>
+
+        <p>
+          Friendly and responsive customer support ready
+          to assist your concerns anytime.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+ <!-- =======================================================
+                     PRODUCTS SECTION
+======================================================= -->
+
+<section id="products">
+
+    <div class="section-title">
+        <h2>Available Products</h2>
+
+        <p>
+            Brand New and Second Hand Refrigerators
+            & Airconditioning Units
+        </p>
+    </div>
+
+    <!-- =========================
+            FILTER BUTTONS
+    ========================== -->
+
+    <div class="product-filter">
+
+        <button
+            class="filter-btn active"
+            onclick="filterProducts('all')">
+
+            All Products
+
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterProducts('Brand New')">
+
+            Brand New
+
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterProducts('Second Hand')">
+
+            Second Hand
+
+        </button>
+
+        <!-- Hidden until Admin Login -->
+        <button
+            id="addProductButton"
+            class="filter-btn"
+            style="display:none"
+            onclick="openProductPanel()">
+
+            + Add Product
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+            ADMIN PRODUCT PANEL
+    ========================== -->
+
+    <div
+        id="adminProductPanel"
+        class="admin-product-panel">
+
+        <h3>Add New Product</h3>
+
+        <div class="admin-grid">
+
+            <input
+                type="text"
+                id="productName"
+                placeholder="Product Name">
+
+            <input
+                type="number"
+                id="productPrice"
+                placeholder="Price">
+
+            <select id="productCondition">
+
+                <option value="">
+                    Select Condition
+                </option>
+
+                <option value="Brand New">
+                    Brand New
+                </option>
+
+                <option value="Second Hand">
+                    Second Hand
+                </option>
+
+            </select>
+
+            <textarea
+                id="productDescription"
+                placeholder="Description"></textarea>
+
+            <input
+                type="text"
+                id="productImage"
+                placeholder="Image URL (optional)">
+
+            <div class="product-panel-buttons">
+
+                <button
+                    class="product-save"
+                    onclick="saveProduct()">
+
+                    Save Product
+
+                </button>
+
+                <button
+                    class="product-cancel"
+                    onclick="closeProductPanel()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            PRODUCT LIST
+    ========================== -->
+
+    <div
+        id="productList"
+        class="products-container">
+
+        <!-- Products load automatically -->
+
+    </div>
+
+</section>
+
+<script>
+
+  
+  // ==========================================
+// PRODUCT SYSTEM
+// ==========================================
+
+const productList = document.getElementById("productList");
+const addProductButton = document.getElementById("addProductButton");
+const adminProductPanel = document.getElementById("adminProductPanel");
+
+let currentFilter = "all";
+let editingProductId = null;
+
+// ==========================================
+// PRODUCT ADMIN ACCOUNT
+// ==========================================
+
+// Default account (created only once)
+if (!localStorage.getItem("productAdminUser")) {
+    localStorage.setItem("productAdminUser", "admin");
+}
+
+if (!localStorage.getItem("productAdminPass")) {
+    localStorage.setItem("productAdminPass", "admin123");
+}
+
+function getProductUsername() {
+    return localStorage.getItem("productAdminUser");
+}
+
+function getProductPassword() {
+    return localStorage.getItem("productAdminPass");
+}
+
+let productAdmin =
+sessionStorage.getItem("productAdmin") === "true";
+
+// ==========================================
+// FIREBASE READY
+// ==========================================
+
+window.addEventListener("firebaseReady", () => {
+
+    loadProducts();
+
+    if(productAdmin){
+        addProductButton.style.display="inline-block";
+    }
+
+});
+
+// ==========================================
+// ADMIN SHORTCUT
+// Ctrl+Shift+E Login
+// Ctrl+Shift+D Logout
+// ==========================================
+
+document.addEventListener("keydown",function(e){
+
+    // Login
+    if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()=="e"){
+        adminProductLogin();
+    }
+
+    // Logout
+    if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()=="d"){
+        adminProductLogout();
+    }
+
+    // ==========================================
+// PRODUCT ADMIN SHORTCUTS
+// Ctrl + Shift + Y = Change Username & Password
+// Ctrl + Shift + H = Save New Username & Password
+// ==========================================
+
+// Change Product Username & Password
+if(
+    e.ctrlKey &&
+    e.shiftKey &&
+    e.key.toLowerCase() === "y"
+){
+    changeProductAccount();
+}
+
+// Save New Product Username & Password
+if(
+    e.ctrlKey &&
+    e.shiftKey &&
+    e.key.toLowerCase() === "h"
+){
+    confirmProductAccount();
+}
+
+});
+
+// ==========================================
+// ADMIN LOGIN
+// ==========================================
+
+function adminProductLogin(){
+
+    const username = prompt("Admin Username");
+
+    if(username === null) return;
+
+    const password = prompt("Admin Password");
+
+    if(password === null) return;
+
+    if(
+        username === getProductUsername() &&
+        password === getProductPassword()
+    ){
+
+        productAdmin = true;
+
+        sessionStorage.setItem(
+            "productAdmin",
+            "true"
+        );
+
+        addProductButton.style.display = "inline-block";
+
+        loadProducts();
+
+        alert("Product Admin Mode Enabled");
+
+    }else{
+
+        alert("Wrong Username or Password");
+
+    }
+
+}
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+function adminProductLogout(){
+
+    productAdmin=false;
+
+    sessionStorage.removeItem("productAdmin");
+
+    addProductButton.style.display="none";
+
+    closeProductPanel();
+
+    loadProducts();
+
+    alert("Admin Logged Out");
+
+}
+
+// ==========================================
+// OPEN PANEL
+// ==========================================
+
+function openProductPanel(){
+
+    editingProductId=null;
+
+    adminProductPanel.style.display="block";
+
+    document.getElementById("productName").value="";
+    document.getElementById("productPrice").value="";
+    document.getElementById("productCondition").value="";
+    document.getElementById("productDescription").value="";
+    document.getElementById("productImage").value="";
+
+}
+
+// ==========================================
+// CLOSE PANEL
+// ==========================================
+
+function closeProductPanel(){
+
+    adminProductPanel.style.display="none";
+
+}
+
+// ==========================================
+// SAVE PRODUCT
+// ==========================================
+
+async function saveProduct(){
+
+    const name=
+    document.getElementById("productName").value.trim();
+
+    const price=
+    document.getElementById("productPrice").value;
+
+    const condition=
+    document.getElementById("productCondition").value;
+
+    const description=
+    document.getElementById("productDescription").value.trim();
+
+    const image=
+    document.getElementById("productImage").value.trim();
+
+    if(
+        !name||
+        !price||
+        !condition||
+        !description
+    ){
+
+        alert("Complete all fields");
+
+        return;
+
+    }
+
+    const productData={
+
+        name,
+
+        price,
+
+        condition,
+
+        description,
+
+        image,
+
+        createdAt:window.serverTimestamp()
+
+    };
+
+    try{
+
+        if(editingProductId){
+
+            await window.updateDoc(
+
+                window.doc(
+                    window.db,
+                    "products",
+                    editingProductId
+                ),
+
+                productData
+
+            );
+
+            alert("Product Updated");
+
+        }else{
+
+            await window.addDoc(
+
+                window.collection(
+                    window.db,
+                    "products"
+                ),
+
+                productData
+
+            );
+
+            alert("Product Added");
+
+        }
+
+        closeProductPanel();
+
+    }catch(error){
+
+        console.log(error);
+
+        alert(error.message);
+
+    }
+
+}
+
+// ==========================================
+// LOAD PRODUCTS REALTIME
+// ==========================================
+
+function loadProducts(){
+
+    const q=window.query(
+
+        window.collection(
+            window.db,
+            "products"
+        ),
+
+        window.orderBy(
+            "createdAt",
+            "desc"
+        )
+
+    );
+
+    window.onSnapshot(q,(snapshot)=>{
+
+        productList.innerHTML="";
+
+        if(snapshot.empty){
+
+            productList.innerHTML=`
+
+            <div class="no-review">
+
+            <h3>No Products Yet</h3>
+
+            </div>
+
+            `;
+
+            return;
+
+        }
+
+        snapshot.forEach(docSnap=>{
+
+            const product={
+
+                id:docSnap.id,
+
+                ...docSnap.data()
+
+            };
+
+            if(
+                currentFilter==="all"||
+                currentFilter===product.condition
+            ){
+
+                createProduct(product);
+
+            }
+
+        });
+
+    });
+
+}
+
+// ==========================================
+// CREATE PRODUCT CARD
+// ==========================================
+
+function createProduct(product){
+
+    const card=document.createElement("div");
+
+    card.className="product-card";
+
+    card.innerHTML=`
+
+    <img src="${
+        product.image||
+        'https://via.placeholder.com/400x250?text=No+Image'
+    }">
+
+    <div class="product-content">
+
+        <h3>${product.name}</h3>
+
+        <h4>₱${product.price}</h4>
+
+        <span class="product-badge">
+
+        ${product.condition}
+
+        </span>
+
+        <p>${product.description}</p>
+
+        ${
+        productAdmin?
+
+        `
+
+        <div class="product-buttons">
+
+        <button
+        class="edit-btn"
+        onclick="editProduct('${product.id}')">
+
+        Edit
+
+        </button>
+
+        <button
+        class="delete-btn"
+        onclick="deleteProduct('${product.id}')">
+
+        Delete
+
+        </button>
+
+        </div>
+
+        `
+
+        :""
+
+        }
+
+    </div>
+
+    `;
+
+    productList.appendChild(card);
+
+}
+
+// ==========================================
+// EDIT
+// ==========================================
+
+async function editProduct(id){
+
+    const snap=await window.getDoc(
+
+        window.doc(
+            window.db,
+            "products",
+            id
+        )
+
+    );
+
+    const product=snap.data();
+
+    editingProductId=id;
+
+    openProductPanel();
+
+    document.getElementById("productName").value=product.name;
+    document.getElementById("productPrice").value=product.price;
+    document.getElementById("productCondition").value=product.condition;
+    document.getElementById("productDescription").value=product.description;
+    document.getElementById("productImage").value=product.image;
+
+}
+
+// ==========================================
+// DELETE
+// ==========================================
+
+async function deleteProduct(id){
+
+    if(!confirm("Delete Product?")) return;
+
+    await window.deleteDoc(
+
+        window.doc(
+            window.db,
+            "products",
+            id
+        )
+
+    );
+
+}
+
+// ==========================================
+// FILTER
+// ==========================================
+
+function filterProducts(type){
+
+    currentFilter=type;
+
+    loadProducts();
+
+}
+
+// ==========================================
+// CHANGE PRODUCT ADMIN ACCOUNT
+// Ctrl + Shift + 0
+// ==========================================
+
+let newProductUsername = "";
+let newProductPassword = "";
+
+function changeProductAccount(){
+
+    const currentUser = prompt("Current Username");
+
+    if(currentUser === null) return;
+
+    const currentPass = prompt("Current Password");
+
+    if(currentPass === null) return;
+
+    if(
+        currentUser !== getProductUsername() ||
+        currentPass !== getProductPassword()
+    ){
+
+        alert("Wrong current username or password.");
+
+        return;
+
+    }
+
+    newProductUsername = prompt("New Username");
+
+    if(!newProductUsername) return;
+
+    newProductPassword = prompt("New Password");
+
+    if(!newProductPassword) return;
+
+   alert(
+    "Press Ctrl + Shift + H to save the new Product Admin account."
+);
+
+}
+
+// ==========================================
+// CONFIRM CHANGE
+// Ctrl + Shift + 1
+// ==========================================
+
+function confirmProductAccount(){
+
+    if(
+        newProductUsername === "" ||
+        newProductPassword === ""
+    ){
+
+        alert("No pending changes.");
+
+        return;
+
+    }
+
+    localStorage.setItem(
+        "productAdminUser",
+        newProductUsername
+    );
+
+    localStorage.setItem(
+        "productAdminPass",
+        newProductPassword
+    );
+
+    alert("Product Admin account updated successfully.");
+
+    newProductUsername = "";
+    newProductPassword = "";
+
+}
+</script>
+
+
+ <!-- CUSTOMER REVIEWS -->
+<section id="reviews">
+
+  <div class="reviews-container">
+
+    <!-- TITLE -->
+    <div class="reviews-header">
+      <h2>Customer Reviews</h2>
+
+      <p>
+        Honest feedback from our valued customers
+      </p>
+    </div>
+
+    <!-- REVIEW LIST -->
+    <div class="review-grid" id="reviewList"></div>
+
+    <!-- REVIEW FORM -->
+    <div class="review-form-container">
+
+      <h3>Add Your Review</h3>
+
+      <form id="reviewForm">
+
+        <input
+          type="text"
+          id="reviewName"
+          placeholder="Your Name"
+          required
+        >
+
+        <select id="reviewStars" required>
+
+          <option value="">Select Rating</option>
+          <option value="★★★★★">★★★★★</option>
+          <option value="★★★★☆">★★★★☆</option>
+          <option value="★★★☆☆">★★★☆☆</option>
+          <option value="★★☆☆☆">★★☆☆☆</option>
+          <option value="★☆☆☆☆">★☆☆☆☆</option>
+
+        </select>
+
+        <textarea
+          id="reviewMessage"
+          rows="5"
+          placeholder="Write your review..."
+          required
+        ></textarea>
+
+        <button type="submit">
+          Submit Review
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- HIDDEN ADMIN BUTTON -->
+<button id="adminAccessBtn" style="display:none;">
+  Admin Panel
+</button>
+
+<script>
+// =============================
+// CUSTOMER REVIEW SYSTEM
+// =============================
+
+const reviewForm = document.getElementById("reviewForm");
+const reviewList = document.getElementById("reviewList");
+
+// =============================
+// REVIEW ADMIN ACCOUNT
+// =============================
+
+if (!localStorage.getItem("reviewAdminUser")) {
+    localStorage.setItem("reviewAdminUser", "admin");
+}
+
+if (!localStorage.getItem("reviewAdminPass")) {
+    localStorage.setItem("reviewAdminPass", "admin123");
+}
+
+function getReviewUsername() {
+    return localStorage.getItem("reviewAdminUser");
+}
+
+function getReviewPassword() {
+    return localStorage.getItem("reviewAdminPass");
+}
+
+// Restore admin session
+let isAdmin = sessionStorage.getItem("isAdmin") === "true";
+
+// =============================
+// PAGE LOAD
+// =============================
+
+window.addEventListener("firebaseReady", () => {
+    loadReviews();
+});
+
+// =============================
+// KEYBOARD SHORTCUTS
+// Ctrl + Shift + A = Login
+// Ctrl + Shift + Q = Logout
+// =============================
+
+document.addEventListener("keydown", function(e){
+
+    // Login
+    if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()=="a"){
+        adminLogin();
+    }
+
+    // Logout
+    if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()=="q"){
+        adminLogout();
+    }
+
+    // =====================================
+// REVIEW ADMIN SHORTCUTS
+// Ctrl + Shift + Z = Change Username & Password
+// Ctrl + Shift + X = Save New Username & Password
+// =====================================
+
+// Change Review Username & Password
+if(
+    e.ctrlKey &&
+    e.shiftKey &&
+    e.key.toLowerCase() === "z"
+){
+    changeReviewAccount();
+}
+
+// Save Review Username & Password
+if(
+    e.ctrlKey &&
+    e.shiftKey &&
+    e.key.toLowerCase() === "x"
+){
+    confirmReviewAccount();
+}
+
+});
+// =============================
+// SUBMIT REVIEW
+// =============================
+reviewForm.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("reviewName").value.trim();
+    const stars = document.getElementById("reviewStars").value;
+    const message = document.getElementById("reviewMessage").value.trim();
+
+    if(!name || !stars || !message){
+        alert("Please complete all fields.");
+        return;
+    }
+
+    try{
+
+        await window.addDoc(
+            window.collection(window.db,"reviews"),
+            {
+                name: escapeHTML(name),
+                stars: stars,
+                message: escapeHTML(message),
+                createdAt: window.serverTimestamp()
+            }
+        );
+
+        reviewForm.reset();
+
+        alert("Thank you for your review!");
+
+    }catch(error){
+
+        console.error(error);
+
+        alert("Failed to submit review.");
+
+    }
+
+});
+
+// =============================
+// LOAD REVIEWS
+// =============================
+function loadReviews(){
+
+    const reviewsRef = window.collection(window.db,"reviews");
+
+    const q = window.query(
+        reviewsRef,
+        window.orderBy("createdAt","desc")
+    );
+
+    window.onSnapshot(q,(snapshot)=>{
+
+        reviewList.innerHTML = "";
+
+        if(snapshot.empty){
+
+            reviewList.innerHTML = `
+                <div class="no-review">
+                    <h3>No reviews yet.</h3>
+                    <p>Be the first customer to leave a review!</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        snapshot.forEach((docSnap)=>{
+
+            createReviewCard({
+                id: docSnap.id,
+                ...docSnap.data()
+            });
+
+        });
+
+    });
+
+}
+
+// =============================
+// CREATE REVIEW CARD
+// =============================
+function createReviewCard(review){
+
+    const reviewCard = document.createElement("div");
+
+    reviewCard.className = "review-card";
+
+    let dateText = "Just now";
+
+    if(review.createdAt && review.createdAt.toDate){
+
+        dateText = review.createdAt
+            .toDate()
+            .toLocaleString();
+
+    }
+
+    reviewCard.innerHTML = `
+
+        <h3>${review.name}</h3>
+
+        <div class="stars">${review.stars}</div>
+
+        <small>${dateText}</small>
+
+        <p>${review.message}</p>
+
+        ${
+            isAdmin
+            ?
+            `
+            <div class="review-buttons">
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteReview('${review.id}')">
+                    Delete
+                </button>
+
+            </div>
+            `
+            :
+            ""
+        }
+
+    `;
+
+    reviewList.appendChild(reviewCard);
+
+}
+
+// =============================
+// ADMIN LOGIN
+// =============================
+function adminLogin(){
+
+    const username = prompt("Admin Username");
+
+    if(username === null) return;
+
+    const password = prompt("Admin Password");
+
+    if(password === null) return;
+
+    if(
+        username === getReviewUsername() &&
+        password === getReviewPassword()
+    ){
+
+        isAdmin = true;
+
+        sessionStorage.setItem(
+            "isAdmin",
+            "true"
+        );
+
+        loadReviews();
+
+        alert("Review Admin Mode Enabled");
+
+    }else{
+
+        alert("Wrong Username or Password");
+
+    }
+
+}
+
+// =============================
+// ADMIN LOGOUT
+// =============================
+function adminLogout(){
+
+    isAdmin = false;
+
+    sessionStorage.removeItem("isAdmin");
+
+    loadReviews();
+
+    alert("Returned to User Mode.");
+
+}
+
+
+// =============================
+// DELETE REVIEW
+// =============================
+
+async function deleteReview(id){
+
+    if(!isAdmin){
+        alert("Admin access required.");
+        return;
+    }
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this review?"
+    );
+
+    if(!confirmDelete) return;
+
+    try{
+
+        await window.deleteDoc(
+            window.doc(
+                window.db,
+                "reviews",
+                id
+            )
+        );
+
+        alert("Review deleted successfully.");
+
+    }catch(error){
+
+        console.error("Delete error:", error);
+
+        alert(
+            "Failed to delete review: " + error.message
+        );
+
+    }
+
+}
+
+// =============================
+// PROTECT AGAINST HTML INJECTION
+// =============================
+function escapeHTML(text){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+// =====================================
+// CHANGE REVIEW ADMIN ACCOUNT
+// Ctrl + Shift + 2
+// =====================================
+
+let newReviewUsername = "";
+let newReviewPassword = "";
+
+function changeReviewAccount(){
+
+    const currentUser =
+        prompt("Current Username");
+
+    if(currentUser === null) return;
+
+    const currentPass =
+        prompt("Current Password");
+
+    if(currentPass === null) return;
+
+    if(
+        currentUser !== getReviewUsername() ||
+        currentPass !== getReviewPassword()
+    ){
+
+        alert("Wrong current username or password.");
+
+        return;
+
+    }
+
+    newReviewUsername =
+        prompt("New Username");
+
+    if(!newReviewUsername) return;
+
+    newReviewPassword =
+        prompt("New Password");
+
+    if(!newReviewPassword) return;
+
+    alert(
+    "Press Ctrl + Shift + X to save the new Review Admin account."
+);
+
+}
+
+// =====================================
+// CONFIRM CHANGE
+// Ctrl + Shift + 3
+// =====================================
+
+function confirmReviewAccount(){
+
+    if(
+        newReviewUsername === "" ||
+        newReviewPassword === ""
+    ){
+
+        alert("No pending changes.");
+
+        return;
+
+    }
+
+    localStorage.setItem(
+        "reviewAdminUser",
+        newReviewUsername
+    );
+
+    localStorage.setItem(
+        "reviewAdminPass",
+        newReviewPassword
+    );
+
+    alert("Review Admin account updated successfully.");
+
+    newReviewUsername = "";
+    newReviewPassword = "";
+
+}
+</script>
+
+<!-- CONTACT -->
+<section id="contact">
+
+  <!-- SECTION TITLE -->
+  <div class="section-title">
+
+    <h2>Contact Us</h2>
+
+    <p>
+      Send us a message for inquiries,
+      repairs, installation, and maintenance services.
+    </p>
+
+  </div>
+
+  <div class="contact-container">
+
+    <!-- CONTACT INFO -->
+    <div class="contact-info">
+
+      <!-- OWNER PROFILE -->
+      <div class="owner-profile">
+
+        <!-- IMAGE -->
+        <div class="owner-image">
+          <img src="abou.jpg" alt="Owner Image">
+        </div>
+
+        <!-- DETAILS -->
+        <div class="owner-details">
+
+          <h3>
+            Jr Refrigeration and
+            Airconditioning Services
+          </h3>
+
+          <p>
+            📍 Sea Side Lapaz 1, Lapasan,
+            Cagayan de Oro City,
+            9000 Misamis Oriental
+          </p>
+
+          <p>
+            📞 0975 483 9500
+          </p>
+
+          <p>
+            ✉️ jrservices581@gmail.com
+          </p>
+
+          <p>
+            🌐
+            <a
+              href="https://www.facebook.com/jennrementizo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit Facebook Page
+            </a>
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CONTACT FORM -->
+    <form
+      class="contact-form"
+      action="https://formspree.io/f/xredlglo"
+      method="POST"
+    >
+
+      <h3>Send Message</h3>
+
+      <!-- FULL NAME -->
+      <input
+        type="text"
+        name="name"
+        placeholder="Your Full Name"
+        required
+      >
+
+      <!-- EMAIL -->
+      <input
+        type="email"
+        name="email"
+        placeholder="Your Email Address"
+        required
+      >
+
+      <!-- SUBJECT -->
+      <input
+        type="text"
+        name="subject"
+        placeholder="Subject"
+        required
+      >
+
+      <!-- MESSAGE -->
+      <textarea
+        name="message"
+        rows="6"
+        placeholder="Write your message here..."
+        required
+      ></textarea>
+
+      <!-- ANTI-SPAM -->
+      <input
+        type="text"
+        name="_gotcha"
+        style="display:none"
+      >
+
+      <!-- SUBMIT BUTTON -->
+      <button type="submit">
+        Send Message
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <!-- LEFT -->
+  <div class="footer-left">
+
+    <h3>
+      Jr Refrigeration and
+      Airconditioning Services
+    </h3>
+
+    <p>
+      Trusted cooling and refrigeration
+      solutions in Cagayan de Oro City.
+    </p>
+
+  </div>
+<!-- RIGHT -->
+<div class="footer-right">
+
+  <a href="#home">Home</a>
+
+  <a href="#about">About</a>
+
+  <a href="#services">Services</a>
+
+  <a href="#products">Products</a>
+
+  <a href="#contact">Contact</a>
+
+  <!-- PHONE -->
+  <a href="tel:09273058643">
+    📞 (0975) 4839 500
+  </a>
+
+  <!-- FACEBOOK -->
+  <a
+    href="https://www.facebook.com/jennrementizo"
+    target="_blank"
+  >
+    Facebook
+  </a>
+
+  <!-- GMAIL -->
+  <a
+    href="mailto:jrservices581@gmail.com"
+  >
+    Gmail
+  </a>
+
+</div>
+
+</footer>
+
+</body>
+</html>
